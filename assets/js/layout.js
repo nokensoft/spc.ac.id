@@ -124,7 +124,13 @@
     '<p class="text-lg font-extrabold uppercase tracking-wider text-white">' + SITE.nama + "</p>" +
     '<p class="mx-auto max-w-2xl text-sm">' + SITE.alamat + "</p>" +
     '<p class="text-sm text-white/50">&copy; ' + year + " " + SITE.nama + " &middot; NPSN " + SITE.npsn + "</p>" +
-    "</div></div></footer>";
+    "</div></div>" +
+    // Baris paling bawah: kredit pengembang. Di HP diberi ruang bawah ekstra agar tidak tertutup tombol WhatsApp mengambang.
+    '<div class="border-t border-white/10 pb-24 sm:pb-0">' +
+    '<p class="mx-auto flex max-w-7xl items-center justify-center gap-2 px-6 py-5 text-xs text-white/50">Powered by ' +
+    '<a href="https://nokensoft.com" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 font-semibold text-white/80 transition hover:text-[#0bb8f5]">' +
+    '<img src="' + root + 'assets/img/nokensoft.png" alt="" width="18" height="20" class="h-5 w-auto">Nokensoft.com</a></p>' +
+    "</div></footer>";
 
   var h = document.getElementById("site-header");
   var f = document.getElementById("site-footer");
