@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Laporan Website SPC</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="../assets/img/logo.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <style>
+    :root {
+      --blue: #1d3fae; --deep: #122a7a; --yellow: #f5c518; --ink: #0b1533;
+      --green: #3fa83a; --gold: #d9a52b; --cream: #efe6d2;
+      --paper: #ffffff; --muted: #5b6480; --line: #e3e7f2;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; }
+    body {
+      font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+      background: #070d22; color: var(--ink); overflow: hidden;
+    }
+
+    /* Panggung 16:9 berukuran tetap, diskalakan agar pas layar */
+    .viewport { position: fixed; inset: 0; display: grid; place-items: center; }
+    .deck { position: relative; width: 1280px; height: 720px; transform-origin: center; }
+    .slide {
+      position: absolute; inset: 0; overflow: hidden; border-radius: 6px;
+      background: var(--paper); padding: 72px 88px;
+      display: flex; flex-direction: column;
+      opacity: 0; visibility: hidden; transform: translateX(24px);
+      transition: opacity .45s ease, transform .45s ease, visibility .45s;
+    }
+    .slide.active { opacity: 1; visibility: visible; transform: none; }
+    .slide.prev { transform: translateX(-24px); }
+
+    /* Tipografi: judul besar + satu paragraf (pola situs) */
+    h1, h2 { font-weight: 800; letter-spacing: -0.03em; line-height: .95; }
+    h1 { font-size: 104px; }
+    h2 { font-size: 72px; }
+    .lead { margin-top: 22px; max-width: 760px; font-size: 22px; line-height: 1.5; color: var(--muted); }
+    .dark { background: var(--blue); color: #fff; }
+    .dark .lead { color: rgba(255,255,255,.8); }
+    .ink { background: var(--ink); color: #fff; }
+    .ink .lead { color: rgba(255,255,255,.7); }
+    .body { margin-top: auto; }
+    .num { position: absolute; right: 40px; bottom: 30px; font-size: 14px; font-weight: 600; opacity: .45; }
+    .tag { position: absolute; left: 88px; bottom: 30px; font-size: 14px; font-weight: 600; opacity: .45; }
+
+    /* Sampul */
+    .cover { background: var(--blue); color: #fff; justify-content: center; }
+    .cover .logo {
+      position: absolute; right: -60px; top: 50%; transform: translateY(-50%);
+      width: 520px; height: 520px; border-radius: 50%; object-fit: cover;
+      background: #fff; box-shadow: 0 30px 80px rgba(0,0,0,.35); border: 14px solid rgba(255,255,255,.15);
+    }
+    .cover h1 { max-width: 700px; }
+    .cover h1 span { color: var(--yellow); }
+    .meta { margin-top: 36px; display: flex; gap: 28px; font-size: 18px; color: rgba(255,255,255,.75); }
+    .meta i { color: var(--yellow); margin-right: 8px; }
+
+    /* Kartu & grid */
+    .grid { display: grid; gap: 20px; }
+    .g2 { grid-template-columns: repeat(2, 1fr); }
+    .g3 { grid-template-columns: repeat(3, 1fr); }
+    .g4 { grid-template-columns: repeat(4, 1fr); }
+    .g5 { grid-template-columns: repeat(5, 1fr); }
+    .card { border: 1px solid var(--line); border-radius: 22px; padding: 24px; background: #f7f9fe; }
+    .card i { font-size: 26px; color: var(--blue); }
+    .card h3 { margin-top: 14px; font-size: 21px; font-weight: 800; }
+    .card p { margin-top: 8px; font-size: 15px; line-height: 1.5; color: var(--muted); }
+    .card code { font-size: 13px; color: var(--blue); }
+    .dark .card, .ink .card { background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.14); }
+    .dark .card i, .ink .card i { color: var(--yellow); }
+    .dark .card p, .ink .card p { color: rgba(255,255,255,.72); }
+
+    /* Angka besar */
+    .stat { font-size: 120px; font-weight: 800; letter-spacing: -0.04em; line-height: 1; color: var(--yellow); }
+    .stat-label { margin-top: 8px; font-size: 20px; font-weight: 600; color: rgba(255,255,255,.8); }
+
+    /* Swatch warna */
+    .swatch { border-radius: 20px; height: 150px; padding: 18px; display: flex; flex-direction: column; justify-content: flex-end; font-weight: 600; font-size: 15px; }
+    .swatch small { display: block; font-weight: 400; opacity: .8; font-size: 13px; margin-top: 2px; }
+
+    /* Daftar */
+    .list { list-style: none; display: grid; gap: 16px; }
+    .list li { display: flex; gap: 16px; align-items: flex-start; font-size: 19px; line-height: 1.45; }
+    .list li i { margin-top: 4px; width: 26px; text-align: center; color: var(--blue); }
+    .list li b { font-weight: 800; }
+    .list .warn i { color: #d97706; }
+
+    /* Foto */
+    .photos { position: absolute; right: 70px; top: 70px; bottom: 70px; width: 440px; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 14px; }
+    .photos img { width: 100%; height: 100%; object-fit: cover; border-radius: 22px; }
+    .photos img:first-child { grid-row: span 2; }
+    .team { display: flex; gap: 14px; margin-top: 36px; }
+    .team figure { width: 160px; text-align: center; }
+    .team img { width: 160px; height: 160px; border-radius: 22px; object-fit: cover; object-position: top; background: #dfe5f5; }
+    .team figcaption { margin-top: 10px; font-size: 14px; font-weight: 800; line-height: 1.3; }
+    .team figcaption span { display: block; font-weight: 400; color: var(--muted); font-size: 12.5px; }
+
+    /* Penutup (warna yayasan) */
+    .closing { background: #0f2e17; color: var(--cream); align-items: center; justify-content: center; text-align: center; }
+    .closing img { width: 560px; max-width: 100%; }
+    .closing .lead { color: rgba(239,230,210,.8); margin-left: auto; margin-right: auto; }
+
+    /* Kontrol */
+    .bar { position: fixed; left: 0; right: 0; bottom: 0; height: 4px; background: rgba(255,255,255,.08); z-index: 5; }
+    .bar span { display: block; height: 100%; background: var(--yellow); transition: width .4s ease; }
+    .controls { position: fixed; right: 18px; bottom: 18px; display: flex; gap: 8px; z-index: 5; }
+    .controls button {
+      width: 44px; height: 44px; border-radius: 50%; border: 0; cursor: pointer;
+      background: rgba(255,255,255,.12); color: #fff; font-size: 16px; transition: background .2s;
+    }
+    .controls button:hover { background: var(--yellow); color: var(--ink); }
+    .controls button:focus-visible { outline: 3px solid var(--yellow); outline-offset: 2px; }
+    .hint { position: fixed; left: 18px; bottom: 26px; color: rgba(255,255,255,.4); font-size: 12px; z-index: 5; }
+
+    @media (prefers-reduced-motion: reduce) { .slide { transition: none; } }
+
+    /* Cetak / simpan PDF: satu slide per halaman */
+    @page { size: 1280px 720px; margin: 0; }
+    @media print {
+      body { background: #fff; overflow: visible; }
+      .viewport { position: static; display: block; }
+      .deck { transform: none !important; width: 1280px; height: auto; }
+      .slide { position: relative; opacity: 1; visibility: visible; transform: none; height: 720px; border-radius: 0; page-break-after: always; break-after: page; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .bar, .controls, .hint { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="viewport">
+    <main class="deck" id="deck" aria-live="polite">
+
+      <!-- 1. Sampul -->
+      <section class="slide cover" aria-label="Sampul">
+        <img class="logo" src="../assets/img/logo.jpg" alt="Logo Sekolah Papua Cerdas">
+        <h1>Laporan Website <span>Sekolah Papua Cerdas</span></h1>
+        <p class="lead" style="max-width:620px">Ringkasan pengembangan website resmi sekolah: halaman, fitur, identitas visual, dan langkah berikutnya.</p>
+        <div class="meta">
+          <span><i class="fa-solid fa-calendar"></i>27 November 2026</span>
+          <span><i class="fa-solid fa-globe"></i>spc.sch.id</span>
+        </div>
+      </section>
+
+      <!-- 2. Ringkasan -->
+      <section class="slide ink" aria-label="Ringkasan">
+        <h2>Ringkasan</h2>
+        <p class="lead">Website minimalis lima halaman, disusun dari formulir data sekolah dan siap diunggah ke hosting statis.</p>
+        <div class="body grid g4">
+          <div><div class="stat">5</div><div class="stat-label">Halaman</div></div>
+          <div><div class="stat">29</div><div class="stat-label">Foto galeri</div></div>
+          <div><div class="stat">6</div><div class="stat-label">Profil tim</div></div>
+          <div><div class="stat">0</div><div class="stat-label">Langkah build</div></div>
+        </div>
+        <span class="tag">Sekolah Papua Cerdas</span>
+      </section>
+
+      <!-- 3. Data sekolah -->
+      <section class="slide" aria-label="Data sekolah">
+        <h2>Data Sekolah</h2>
+        <p class="lead" style="max-width:600px">Informasi yang ditampilkan di website, sesuai formulir dari sekolah.</p>
+        <ul class="list body" style="max-width:640px">
+          <li><i class="fa-solid fa-school"></i><span><b>SMP Papua Cerdas Logotpaga</b> &middot; juga TK/PAUD &middot; NPSN 70049037</span></li>
+          <li><i class="fa-solid fa-location-dot"></i><span>Jln. Wamena–Lani, Desa Logotpaga, Distrik Asologaima, Kab. Jayawijaya, Papua Pegunungan</span></li>
+          <li><i class="fa-solid fa-users"></i><span><b>5 guru</b> &middot; <b>35 siswa</b> &middot; ekstrakurikuler Training Musik &amp; Entertainment</span></li>
+          <li><i class="fa-brands fa-whatsapp"></i><span>+62 853-9818-6443 &middot; smplogotpaga@gmail.com</span></li>
+        </ul>
+        <div class="photos">
+          <img src="../assets/img/galeri/galeri-04.jpg" alt="">
+          <img src="../assets/img/galeri/galeri-18.jpg" alt="">
+          <img src="../assets/img/galeri/galeri-19.jpg" alt="">
+        </div>
+      </section>
+
+      <!-- 4. Halaman -->
+      <section class="slide" aria-label="Struktur halaman">
+        <h2>Lima Halaman</h2>
+        <p class="lead">Setiap halaman punya alamat yang bersih, tanpa akhiran .html.</p>
+        <div class="body grid g5">
+          <div class="card"><i class="fa-solid fa-house"></i><h3>Beranda</h3><p>Sambutan, angka sekolah, empat pilar, dan ajakan belajar.</p><p><code>/</code></p></div>
+          <div class="card"><i class="fa-solid fa-id-card"></i><h3>Profil</h3><p>Identitas, empat pilar, dan ekstrakurikuler musik.</p><p><code>/profil/</code></p></div>
+          <div class="card"><i class="fa-solid fa-people-group"></i><h3>Tim</h3><p>Enam pengelola sekolah beserta perannya.</p><p><code>/tim/</code></p></div>
+          <div class="card"><i class="fa-solid fa-images"></i><h3>Galeri</h3><p>29 foto kegiatan, bisa diperbesar dan digeser.</p><p><code>/galeri/</code></p></div>
+          <div class="card"><i class="fa-solid fa-envelope"></i><h3>Kontak</h3><p>WhatsApp, email, alamat, dan peta lokasi.</p><p><code>/kontak/</code></p></div>
+        </div>
+      </section>
+
+      <!-- 5. Empat pilar -->
+      <section class="slide dark" aria-label="Empat pilar">
+        <h2>Empat Pilar</h2>
+        <p class="lead">Moto <b>Lifeskill, Attitude, Habits</b> diterjemahkan menjadi empat pilar yang tampil di Beranda dan Profil.</p>
+        <div class="body grid g4">
+          <div class="card"><i class="fa-solid fa-heart"></i><h3>Karakter</h3><p>Integritas, empati, tanggung jawab, dan kepercayaan diri.</p></div>
+          <div class="card"><i class="fa-solid fa-screwdriver-wrench"></i><h3>Skills</h3><p>Teknologi, komunikasi, kewirausahaan, dan kepemimpinan.</p></div>
+          <div class="card"><i class="fa-solid fa-user-tie"></i><h3>Attitude</h3><p>Profesionalisme, disiplin, adaptabilitas, dan inovasi.</p></div>
+          <div class="card"><i class="fa-solid fa-repeat"></i><h3>Habits</h3><p>Manajemen waktu, kerja tim, dan belajar berkelanjutan.</p></div>
+        </div>
+      </section>
+
+      <!-- 6. Tim -->
+      <section class="slide" aria-label="Tim">
+        <h2>Tim Pengelola</h2>
+        <p class="lead">Foto dan peran setiap pengelola tampil di halaman Tim.</p>
+        <div class="team body">
+          <figure><img src="../assets/img/tim/pendiri-nies-tabuni.jpg" alt=""><figcaption>Nies Tabuni, S.I.Kom<span>Pendiri</span></figcaption></figure>
+          <figure><img src="../assets/img/tim/pembina-yus-kogoya.jpg" alt=""><figcaption>Pdt. Yus Kogoya<span>Pembina</span></figcaption></figure>
+          <figure><img src="../assets/img/tim/manager-rudy-wenda.jpg" alt=""><figcaption>Rudy Wenda<span>Manager</span></figcaption></figure>
+          <figure><img src="../assets/img/tim/koordinator-smp-lewi-alya.jpg" alt=""><figcaption>Lewi Alya<span>Koordinator SMP</span></figcaption></figure>
+          <figure><img src="../assets/img/tim/koordinator-tk-paud-erince-wanimbo.jpg" alt=""><figcaption>Erince Wanimbo<span>Koordinator TK/PAUD</span></figcaption></figure>
+          <figure><img src="../assets/img/tim/teacher-admin-sony-kobak.jpg" alt=""><figcaption>Sony Kobak<span>Teacher Admin</span></figcaption></figure>
+        </div>
+      </section>
+
+      <!-- 7. Fitur -->
+      <section class="slide ink" aria-label="Fitur">
+        <h2>Fitur Utama</h2>
+        <p class="lead">Interaksi ringan yang memudahkan pengunjung, terutama dari HP.</p>
+        <div class="body grid g3">
+          <div class="card"><i class="fa-brands fa-whatsapp"></i><h3>Chat WhatsApp</h3><p>Tombol mengambang di semua halaman dengan ajakan kolaborasi yang berganti-ganti.</p></div>
+          <div class="card"><i class="fa-solid fa-bars"></i><h3>Navigasi responsif</h3><p>Navbar kaca transparan yang berubah biru saat di-scroll; menu layar penuh di HP.</p></div>
+          <div class="card"><i class="fa-solid fa-expand"></i><h3>Lightbox galeri</h3><p>Foto diperbesar dan dijelajahi tanpa meninggalkan halaman.</p></div>
+          <div class="card"><i class="fa-solid fa-map-location-dot"></i><h3>Peta lokasi</h3><p>Peta di halaman Kontak membantu tamu menemukan sekolah.</p></div>
+          <div class="card"><i class="fa-solid fa-hand-holding-heart"></i><h3>Ajakan yayasan</h3><p>Bagian khusus Nies World Foundation di atas footer setiap halaman.</p></div>
+          <div class="card"><i class="fa-solid fa-chart-simple"></i><h3>Progress scroll</h3><p>Garis kuning di bawah navbar menunjukkan posisi baca.</p></div>
+        </div>
+      </section>
+
+      <!-- 8. Identitas visual -->
+      <section class="slide" aria-label="Identitas visual">
+        <h2>Identitas Visual</h2>
+        <p class="lead">Warna diambil dari logo sekolah dan yayasan. Huruf Plus Jakarta Sans, judul besar, setiap bagian setinggi layar.</p>
+        <div class="body grid g4" style="grid-template-columns: repeat(4, 1fr) 24px repeat(3, 1fr); gap:14px">
+          <div class="swatch" style="background:#1d3fae;color:#fff">Biru<small>#1d3fae</small></div>
+          <div class="swatch" style="background:#122a7a;color:#fff">Biru tua<small>#122a7a</small></div>
+          <div class="swatch" style="background:#f5c518;color:#0b1533">Kuning<small>#f5c518</small></div>
+          <div class="swatch" style="background:#0b1533;color:#fff">Tinta<small>#0b1533</small></div>
+          <div></div>
+          <div class="swatch" style="background:#3fa83a;color:#fff">Hijau yayasan<small>#3fa83a</small></div>
+          <div class="swatch" style="background:#0f2e17;color:#efe6d2">Hijau gelap<small>#0f2e17</small></div>
+          <div class="swatch" style="background:#d9a52b;color:#0f2e17">Emas<small>#d9a52b</small></div>
+        </div>
+      </section>
+
+      <!-- 9. Teknologi -->
+      <section class="slide dark" aria-label="Teknologi">
+        <h2>Teknologi</h2>
+        <p class="lead">Situs statis tanpa proses build. Mudah dirawat dan murah untuk di-hosting.</p>
+        <div class="body grid g4">
+          <div class="card"><i class="fa-brands fa-html5"></i><h3>HTML statis</h3><p>Satu folder per halaman; header dan footer dipasang otomatis dari satu file.</p></div>
+          <div class="card"><i class="fa-solid fa-wind"></i><h3>Tailwind CSS</h3><p>Versi 3.4.16 lewat CDN, dengan tema warna brand.</p></div>
+          <div class="card"><i class="fa-solid fa-mountain"></i><h3>Alpine.js</h3><p>Versi 3.14.1 untuk menu, lightbox, dan interaksi kecil.</p></div>
+          <div class="card"><i class="fa-solid fa-cloud-arrow-up"></i><h3>Deploy</h3><p>Cukup unggah seluruh folder ke hosting statis; semua tautan relatif.</p></div>
+        </div>
+      </section>
+
+      <!-- 10. Data belum lengkap -->
+      <section class="slide" aria-label="Data yang belum tersedia">
+        <h2>Menunggu Data</h2>
+        <p class="lead">Beberapa isian formulir masih kosong. Bagian ini sengaja tidak diisi agar website tidak memuat informasi karangan.</p>
+        <ul class="list body">
+          <li class="warn"><i class="fa-solid fa-building"></i><span><b>Fasilitas sekolah</b> &mdash; daftar ruang dan sarana belum diisi.</span></li>
+          <li class="warn"><i class="fa-solid fa-user"></i><span><b>Nama kepala sekolah</b> &mdash; kolom formulir berisi nama satuan sekolah, bukan nama orang.</span></li>
+          <li class="warn"><i class="fa-brands fa-facebook"></i><span><b>Alamat akun media sosial</b> &mdash; ikon Facebook sementara mengarah ke hasil pencarian "Sekolah Papua Cerdas".</span></li>
+          <li class="warn"><i class="fa-brands fa-instagram"></i><span><b>Instagram</b> &mdash; belum ada akun yang dicantumkan.</span></li>
+        </ul>
+      </section>
+
+      <!-- 11. Langkah berikutnya -->
+      <section class="slide ink" aria-label="Langkah berikutnya">
+        <h2>Langkah Berikutnya</h2>
+        <p class="lead">Usulan agar website siap diluncurkan dan terus hidup.</p>
+        <div class="body grid g2">
+          <div class="card"><i class="fa-solid fa-clipboard-check"></i><h3>Lengkapi data</h3><p>Sekolah mengirim fasilitas, nama kepala sekolah, dan tautan media sosial resmi.</p></div>
+          <div class="card"><i class="fa-solid fa-mobile-screen"></i><h3>Uji di perangkat</h3><p>Coba di beberapa HP dan jaringan lambat sebelum diluncurkan.</p></div>
+          <div class="card"><i class="fa-solid fa-server"></i><h3>Hosting &amp; domain</h3><p>Unggah ke hosting statis dan arahkan domain spc.sch.id.</p></div>
+          <div class="card"><i class="fa-solid fa-camera"></i><h3>Perbarui konten</h3><p>Tambah foto kegiatan dan kabar terbaru secara berkala.</p></div>
+        </div>
+      </section>
+
+      <!-- 12. Penutup -->
+      <section class="slide closing" aria-label="Penutup">
+        <img src="../assets/img/logo-yayasan.png" alt="Nies World Foundation">
+        <p class="lead">Sekolah Papua Cerdas bernaung di bawah Nies World Foundation. Terima kasih.</p>
+      </section>
+
+    </main>
+  </div>
+
+  <div class="bar" aria-hidden="true"><span id="bar"></span></div>
+  <div class="hint">← → untuk pindah &middot; F layar penuh &middot; Ctrl+P simpan PDF</div>
+  <div class="controls">
+    <button type="button" id="prev" aria-label="Slide sebelumnya"><i class="fa-solid fa-arrow-left"></i></button>
+    <button type="button" id="next" aria-label="Slide berikutnya"><i class="fa-solid fa-arrow-right"></i></button>
+    <button type="button" id="full" aria-label="Layar penuh"><i class="fa-solid fa-expand"></i></button>
+  </div>
+
+  <script>
+    (function () {
+      var deck = document.getElementById("deck");
+      var slides = Array.prototype.slice.call(deck.querySelectorAll(".slide"));
+      var bar = document.getElementById("bar");
+      var i = 0;
+
+      // Nomor slide otomatis (kecuali sampul)
+      slides.forEach(function (s, n) {
+        if (n === 0) return;
+        var el = document.createElement("span");
+        el.className = "num";
+        el.textContent = (n + 1) + " / " + slides.length;
+        s.appendChild(el);
+      });
+
+      function show(n) {
+        i = Math.max(0, Math.min(slides.length - 1, n));
+        slides.forEach(function (s, k) {
+          s.classList.toggle("active", k === i);
+          s.classList.toggle("prev", k < i);
+          s.setAttribute("aria-hidden", k === i ? "false" : "true");
+        });
+        bar.style.width = ((i + 1) / slides.length * 100) + "%";
+        try { history.replaceState(null, "", "#" + (i + 1)); } catch (e) {}
+      }
+
+      function fit() {
+        var s = Math.min(window.innerWidth / 1280, window.innerHeight / 720) * 0.96;
+        deck.style.transform = "scale(" + s + ")";
+      }
+
+      function full() {
+        if (!document.fullscreenElement) document.documentElement.requestFullscreen && document.documentElement.requestFullscreen();
+        else document.exitFullscreen && document.exitFullscreen();
+      }
+
+      document.getElementById("prev").onclick = function () { show(i - 1); };
+      document.getElementById("next").onclick = function () { show(i + 1); };
+      document.getElementById("full").onclick = full;
+
+      document.addEventListener("keydown", function (e) {
+        if (["ArrowRight", "PageDown", " "].indexOf(e.key) > -1) { e.preventDefault(); show(i + 1); }
+        else if (["ArrowLeft", "PageUp"].indexOf(e.key) > -1) { e.preventDefault(); show(i - 1); }
+        else if (e.key === "Home") show(0);
+        else if (e.key === "End") show(slides.length - 1);
+        else if (e.key === "f" || e.key === "F") full();
+      });
+
+      // Geser di layar sentuh
+      var x0 = null;
+      document.addEventListener("touchstart", function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+      document.addEventListener("touchend", function (e) {
+        if (x0 === null) return;
+        var dx = e.changedTouches[0].clientX - x0;
+        if (Math.abs(dx) > 50) show(i + (dx < 0 ? 1 : -1));
+        x0 = null;
+      });
+
+      window.addEventListener("resize", fit);
+      fit();
+      show((parseInt(location.hash.slice(1), 10) || 1) - 1);
+    })();
+  </script>
+</body>
+</html>

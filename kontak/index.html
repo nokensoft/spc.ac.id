@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kontak — Sekolah Papua Cerdas</title>
+  <meta name="description" content="Hubungi Sekolah Papua Cerdas melalui WhatsApp, email, atau kunjungi kami di Logotpaga.">
+  <link rel="icon" href="../assets/img/logo.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <script src="https://cdn.tailwindcss.com/3.4.16"></script>
+  <script src="../assets/js/tailwind.config.js"></script>
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.1/dist/cdn.min.js"></script>
+</head>
+<body data-root="../" data-page="kontak" class="bg-white font-sans text-brand-ink antialiased">
+  <div id="site-header"></div>
+
+  <main>
+    <!-- Hero -->
+    <section class="overlay relative flex min-h-screen items-end bg-cover bg-center text-white"
+             style="background-image:url('../assets/img/galeri/galeri-03.jpg')">
+      <div class="relative mx-auto w-full max-w-7xl px-6 pb-24 pt-32">
+        <h1 class="display">Kontak</h1>
+        <p class="mt-8 max-w-xl text-lg text-white/90">
+          Kami senang mendengar dari orang tua, calon siswa, dan mitra yang ingin mendukung pendidikan di Papua Pegunungan.
+        </p>
+      </div>
+    </section>
+
+    <!-- Kanal kontak -->
+    <section class="flex min-h-screen items-center"
+             x-data="{ disalin: false, salin() { navigator.clipboard.writeText('smplogotpaga@gmail.com'); this.disalin = true; setTimeout(() => this.disalin = false, 2000) } }">
+      <div class="mx-auto grid w-full max-w-7xl gap-6 px-6 py-24 md:grid-cols-2">
+        <a href="https://wa.me/6285398186443" target="_blank" rel="noopener"
+           class="group rounded-3xl border border-slate-200 p-10 transition hover:border-brand-blue hover:bg-brand-blue hover:text-white">
+          <i class="fa-brands fa-whatsapp text-4xl text-brand-blue group-hover:text-brand-yellow"></i>
+          <p class="mt-8 text-sm text-slate-500 group-hover:text-white/90">WhatsApp</p>
+          <p class="mt-1 text-3xl font-extrabold tracking-tight">+62 853-9818-6443</p>
+        </a>
+
+        <div class="group relative rounded-3xl border border-slate-200 p-10 transition hover:border-brand-blue hover:bg-brand-blue hover:text-white">
+          <a href="mailto:smplogotpaga@gmail.com" class="absolute inset-0 rounded-3xl" aria-label="Kirim email"></a>
+          <i class="fa-solid fa-envelope text-4xl text-brand-blue group-hover:text-brand-yellow"></i>
+          <p class="mt-8 text-sm text-slate-500 group-hover:text-white/90">Email</p>
+          <p class="mt-1 break-all text-3xl font-extrabold tracking-tight">smplogotpaga@gmail.com</p>
+          <button type="button" @click="salin()" class="relative mt-4 text-sm font-semibold text-brand-blue group-hover:text-brand-yellow">
+            <i class="fa-regular" :class="disalin ? 'fa-circle-check' : 'fa-copy'"></i>
+            <span x-text="disalin ? 'Tersalin' : 'Salin alamat'"></span>
+          </button>
+        </div>
+
+        <div class="rounded-3xl border border-slate-200 p-10">
+          <i class="fa-solid fa-location-dot text-4xl text-brand-blue"></i>
+          <p class="mt-8 text-sm text-slate-500">Alamat</p>
+          <p class="mt-1 text-2xl font-extrabold leading-snug tracking-tight">
+            Jln. Wamena–Lani, Desa Logotpaga, Distrik Asologaima, Kabupaten Jayawijaya, Papua Pegunungan
+          </p>
+        </div>
+
+        <a href="https://www.facebook.com/search/top?q=Sekolah%20Papua%20Cerdas" target="_blank" rel="noopener"
+           class="group rounded-3xl border border-slate-200 p-10 transition hover:border-brand-blue hover:bg-brand-blue hover:text-white">
+          <i class="fa-brands fa-facebook text-4xl text-brand-blue group-hover:text-brand-yellow"></i>
+          <p class="mt-8 text-sm text-slate-500 group-hover:text-white/90">Media Sosial</p>
+          <p class="mt-1 text-3xl font-extrabold tracking-tight">Sekolah Papua Cerdas</p>
+        </a>
+
+        <div class="overflow-hidden rounded-3xl border border-slate-200 md:col-span-2">
+          <iframe title="Peta lokasi Distrik Asologaima" loading="lazy" class="h-96 w-full"
+                  src="https://www.google.com/maps?q=Asologaima,+Jayawijaya,+Papua+Pegunungan&output=embed"></iframe>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+  <script src="../assets/js/layout.js"></script>
+</body>
+</html>
