@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://spc.sch.id/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <image:image><image:loc>https://spc.sch.id/assets/img/og/og-beranda.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://spc.sch.id/profil/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <image:image><image:loc>https://spc.sch.id/assets/img/og/og-profil.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://spc.sch.id/tim/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <image:image><image:loc>https://spc.sch.id/assets/img/og/og-tim.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://spc.sch.id/galeri/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <image:image><image:loc>https://spc.sch.id/assets/img/og/og-galeri.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://spc.sch.id/kontak/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <image:image><image:loc>https://spc.sch.id/assets/img/og/og-kontak.jpg</image:loc></image:image>
+  </url>
+</urlset>

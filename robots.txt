@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /_reports/
+
+Sitemap: https://spc.sch.id/sitemap.xml

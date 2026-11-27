@@ -19,6 +19,38 @@ html { scroll-behavior: smooth; }
   background: linear-gradient(180deg, rgba(11, 21, 51, 0.10) 0%, rgba(11, 21, 51, 0.30) 55%, rgba(11, 21, 51, 0.65) 100%);
 }
 
+/* Latar garis grid tipis (section "Kecil & Bertumbuh"): kotak 48px biru pudar,
+   memudar ke tepi lewat mask radial, ditambah cahaya biru lembut di kanan atas. Grid bergeser pelan. */
+.bg-grid::before,
+.bg-grid::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.bg-grid::before {
+  background-image:
+    linear-gradient(to right, rgba(29, 63, 174, 0.09) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(29, 63, 174, 0.09) 1px, transparent 1px);
+  background-size: 48px 48px;
+  -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 45%, #000 40%, transparent 100%);
+          mask-image: radial-gradient(ellipse 80% 70% at 50% 45%, #000 40%, transparent 100%);
+  animation: grid-drift 20s linear infinite;
+}
+.bg-grid::after {
+  background: radial-gradient(circle at 85% 15%, rgba(29, 63, 174, 0.10), transparent 40%),
+              radial-gradient(circle at 10% 90%, rgba(245, 197, 24, 0.10), transparent 35%);
+}
+
+@keyframes grid-drift {
+  from { background-position: 0 0; }
+  to   { background-position: 48px 48px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bg-grid::before { animation: none; }
+}
+
 /* Progress bar scroll di border bawah navbar (disisipkan oleh layout.js ke <header>) */
 .scroll-track {
   position: absolute;

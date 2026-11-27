@@ -40,7 +40,9 @@ sekolah/
 │   └── img/
 │       ├── logo.jpg
 │       ├── tim/<peran>-<nama>.jpg
-│       └── galeri/galeri-01.jpg … galeri-29.jpg
+│       ├── galeri/galeri-01.jpg … galeri-29.jpg
+│       └── og/og-<halaman>.jpg   # gambar share 1200×630, potongan foto galeri tanpa teks
+├── robots.txt / sitemap.xml
 ├── README.md             # formulir data dari sekolah
 └── CLAUDE.md
 ```
@@ -65,6 +67,9 @@ ke array `MENU` di `assets/js/layout.js`.
 - **Gambar**: nama file huruf kecil, kebab-case, tanpa spasi. Galeri bernomor dua digit;
   jika menambah foto, lanjutkan nomornya dan ubah `total` di `galeri/index.html`.
 - Bahasa konten: Bahasa Indonesia.
+- **SEO**: setiap halaman punya canonical, Open Graph, dan Twitter card dengan URL absolut
+  `https://spc.sch.id/`. Gambar share = `assets/img/og/og-<halaman>.jpg` (1200×630, foto galeri
+  tanpa teks, berbeda tiap halaman). Halaman baru: buat gambar og-nya, salin blok meta, dan tambahkan ke `sitemap.xml`.
 
 ## Menjalankan Lokal
 
